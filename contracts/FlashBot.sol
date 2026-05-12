@@ -45,7 +45,7 @@ contract FlashBot is Ownable {
 
     // ACCESS CONTROL
     // Only the `permissionedPairAddress` may call the `uniswapV2Call` function
-    address permissionedPairAddress = address(1);
+    address private permissionedPairAddress = address(1);
 
     // WETH on ETH or WBNB on BSC
     address immutable WETH;
@@ -327,6 +327,7 @@ contract FlashBot is Ownable {
         int256 b,
         int256 c
     ) internal pure returns (int256 x1, int256 x2) {
+        require(a != 0, 'FlashBot: a cannot be zero');
         int256 m = b**2 - 4 * a * c;
         // m < 0 leads to complex number
         require(m > 0, 'Complex number');
@@ -336,9 +337,9 @@ contract FlashBot is Ownable {
         x2 = (-b - sqrtM) / (2 * a);
     }
 
-    /// @dev Newton’s method for caculating square root of n
+    /// @dev Newton's method for caculating square root of n
     function sqrt(uint256 n) internal pure returns (uint256 res) {
-        assert(n > 1);
+        require(n > 1, "FlashBot: invalid sqrt input");
 
         // The scale factor is a crude way to turn everything into integer calcs.
         // Actually do (n * 10 ^ 4) ^ (1/2)
